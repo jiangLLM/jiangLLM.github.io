@@ -1,0 +1,9 @@
+<header class="site-header">
+  <a class="site-name" href="{{ '/' | relative_url }}">Jiang Wu</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/writing/' | relative_url }}" aria-current="{% if page.url == '/writing/' %}page{% else %}location{% endif %}">Writing</a>
+    <a href="{{ '/' | relative_url }}#publications">Research</a>
+    <a href="{{ '/' | relative_url }}#other-heading">Other</a>
+  </nav>
+</header>

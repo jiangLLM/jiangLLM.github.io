@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' | escape }}">
+<head>
+  {% include head.html %}
+</head>
+<body class="writing-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell writing-shell">
+    {% include navigation.html %}
+    <main id="main" class="writing-main">
+      {{ content }}
+    </main>
+    <footer class="site-footer writing-footer">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+    </footer>
+  </div>
+</body>
+</html>

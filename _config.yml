@@ -1,0 +1,42 @@
+title: Jiang Wu
+description: Research, notes, and writing by Jiang Wu.
+url: "https://jiangwu.io"
+baseurl: ""
+lang: en
+timezone: America/Los_Angeles
+author:
+  name: Jiang Wu
+  url: "https://jiangwu.io"
+
+permalink: /writing/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+whitelist:
+  - jekyll-feed
+feed:
+  path: feed.xml
+
+future: false
+show_drafts: false
+strict_front_matter: true
+excerpt_separator: "<!--more-->"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: Jiang Wu
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

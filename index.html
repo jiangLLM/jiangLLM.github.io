@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,18 +8,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffcf4">
   <meta name="description" content="Jiang Wu's research on personalized agents, personalized large language models, and personalized recommendation. Developing a benchmark for personalized agents and welcoming research collaborations.">
-  <title>Jiang Wu — Research</title>
+  <title>Jiang Wu — Research & Writing</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23263e8c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='29' fill='white'%3Ejw%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Sofia&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=other-bullets-20261028">
-  <script defer src="analytics.js?v=20261115"></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="6f28a3b5-c6e0-413b-9504-a6d3bce6584e" data-domains="jiangllm.github.io"></script>
+  <link rel="stylesheet" href="/styles.css?v=20261129">
+  <script defer src="/analytics.js?v=20261129"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="6f28a3b5-c6e0-413b-9504-a6d3bce6584e" data-domains="jiangllm.github.io,jiangwu.io,www.jiangwu.io"></script>
+  <link rel="alternate" type="application/atom+xml" title="Jiang Wu — Writing" href="/feed.xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
+    <header class="site-header">
+      <a class="site-name" href="/">Jiang Wu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/writing/">Writing</a>
+        <a href="/#publications">Research</a>
+        <a href="/#other-heading">Other</a>
+      </nav>
+    </header>
 <main id="main">
       <section class="intro" id="about" aria-labelledby="name">
         <figure class="portrait">
@@ -36,6 +50,23 @@
           <p class="bio">I graduated from the <a href="https://www.cs.usc.edu/">University of Southern California</a> in 2020.</p>
         </div>
       </section>
+
+      {% if site.posts.size > 0 %}
+      <section class="home-writing" id="writing" aria-labelledby="writing-heading">
+        <div class="section-heading">
+          <h2 id="writing-heading">Recent Writing</h2>
+          <a href="/writing/">All writing</a>
+        </div>
+        <ul class="recent-writing-list">
+          {% for post in site.posts limit:3 %}
+          <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            <a href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
 
       <section class="publications" id="publications" aria-labelledby="publications-heading">
         <div class="section-heading">
