@@ -8,7 +8,7 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffcf4">
   <meta name="description" content="Jiang Wu's research on personalized agents, personalized large language models, and personalized recommendation. Developing a benchmark for personalized agents and welcoming research collaborations.">
-  <title>Jiang Wu — Research & Writing</title>
+  <title>Jiang Wu — Research{% if site.writing_enabled %} &amp; Writing{% endif %}</title>
   <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23263e8c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='29' fill='white'%3Ejw%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@ layout: null
   <link rel="stylesheet" href="/styles.css?v=20261129">
   <script defer src="/analytics.js?v=20261129"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="6f28a3b5-c6e0-413b-9504-a6d3bce6584e" data-domains="jiangllm.github.io,jiangwu.io,www.jiangwu.io"></script>
-  <link rel="alternate" type="application/atom+xml" title="Jiang Wu — Writing" href="/feed.xml">
+  {% if site.writing_enabled %}<link rel="alternate" type="application/atom+xml" title="Jiang Wu — Writing" href="/feed.xml">{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@ layout: null
       <a class="site-name" href="/">Jiang Wu</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/" aria-current="page">Home</a>
-        <a href="/writing/">Writing</a>
+        {% if site.writing_enabled %}<a href="/writing/">Writing</a>{% endif %}
         <a href="/#publications">Research</a>
         <a href="/#other-heading">Other</a>
       </nav>
@@ -51,7 +51,7 @@ layout: null
         </div>
       </section>
 
-      {% if site.posts.size > 0 %}
+      {% if site.writing_enabled and site.posts.size > 0 %}
       <section class="home-writing" id="writing" aria-labelledby="writing-heading">
         <div class="section-heading">
           <h2 id="writing-heading">Recent Writing</h2>

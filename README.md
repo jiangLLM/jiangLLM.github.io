@@ -6,7 +6,9 @@ The site is served from the root of the `main` branch using GitHub Pages' native
 
 ## Publish writing from GitHub
 
-The public writing index is at `/writing/`. Articles are Markdown files; GitHub Pages builds their HTML and the `/feed.xml` Atom feed automatically. No local software is needed to publish.
+Writing is temporarily hidden: `_config.yml` sets `writing_enabled: false`, and `writing/index.html` sets `published: false`. This removes the navigation and homepage writing sections and excludes `/writing/` from the public build. To restore it, set both values to `true` and publish. The source and draft template are retained.
+
+When enabled, the public writing index is at `/writing/`. Articles are Markdown files; GitHub Pages builds their HTML and the `/feed.xml` Atom feed automatically. No local software is needed to publish.
 
 1. [Create a post from the template](https://github.com/jiangLLM/jiangLLM.github.io/new/main?filename=_posts%2FYYYY-MM-DD-your-title.md&value=---%0Alayout%3A%20post%0Atitle%3A%20%22Your%20post%20title%22%0Adescription%3A%20%22A%20short%20summary.%22%0Alang%3A%20en%0Atags%3A%20%5B%5D%0Apublished%3A%20false%0A---%0A%0AWrite%20your%20post%20here.%0A) in the GitHub editor. Replace `YYYY-MM-DD` with the publication date and `your-title` with a short, unique URL slug. For example, a file named `_posts/2026-11-29-reading-notes.md` has the URL `/writing/reading-notes/`.
 2. Replace the title, description, and body. Add a list of tags if useful. For Chinese, use `lang: zh-Hans` or `lang: zh-Hant`; English uses `lang: en`. A post's title appears automatically, so start the body with a paragraph or a `##` section heading.

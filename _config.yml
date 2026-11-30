@@ -3,6 +3,7 @@ description: Research, notes, and writing by Jiang Wu.
 url: "https://jiangwu.io"
 baseurl: ""
 lang: en
+writing_enabled: false
 timezone: America/Los_Angeles
 author:
   name: Jiang Wu

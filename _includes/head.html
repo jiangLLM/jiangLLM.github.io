@@ -22,6 +22,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Sofia&amp;display=swap">
 <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/writing.css' | relative_url }}">
-{% feed_meta %}
+{% if site.writing_enabled %}{% feed_meta %}{% endif %}
 <script defer src="{{ '/analytics.js' | relative_url }}"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6f28a3b5-c6e0-413b-9504-a6d3bce6584e" data-domains="jiangllm.github.io,jiangwu.io,www.jiangwu.io"></script>
