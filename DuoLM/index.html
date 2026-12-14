@@ -1,0 +1,105 @@
+---
+layout: null
+project: DuoLM
+title: "DuoLM: Fast and Effective Personalized Recommendation with Language Models"
+description: "DuoLM encodes item descriptions once and reuses them to rank books and games for each reader or player. Explore the paper, demos, code, and checkpoints."
+image: /figures/duolm-method.png
+permalink: /DuoLM/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+  <meta name="citation_title" content="{{ page.title | escape }}">
+  <meta name="citation_author" content="Wu, Jiang">
+  <meta name="citation_author" content="Song, Yutong">
+  <meta name="citation_author" content="Wang, Hongbo">
+  <meta name="citation_author" content="Cao, Guanghe">
+  <meta name="citation_author" content="Liang, Jeff Lei">
+  <meta name="citation_publication_date" content="2026/10/17">
+  <meta name="citation_arxiv_id" content="2610.24481">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.24481">
+  <link rel="stylesheet" href="/DuoLM/project.css">
+  <script defer src="/DuoLM/project.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    {% include navigation.html %}
+    <main id="main" data-paper="DuoLM">
+      <header class="duo-intro">
+        <p class="dateline">October 2026 · arXiv 2610.24481</p>
+        <h1><span>Duo<em>LM</em></span>Fast and Effective Personalized Recommendation with Language Models</h1>
+        <p class="byline"><a href="/">Jiang Wu</a><sup>*</sup>, Yutong Song<sup>*</sup>, Hongbo Wang, Guanghe Cao, Jeff Lei Liang</p>
+        <p class="contribution"><sup>*</sup>Equal contribution</p>
+        <nav class="resources" aria-label="Project resources">
+          <a data-resource="paper" href="https://arxiv.org/abs/2610.24481">Paper</a>
+          <a data-resource="code" href="https://github.com/jiangLLM/DuoLM">Code</a>
+          <a data-resource="blog" href="https://huggingface.co/blog/hulehule/duolm-personalization-and-reuse">Blog post</a>
+          <a href="#citation">BibTeX</a>
+        </nav>
+      </header>
+
+      <section class="duo-overview" id="overview" aria-label="Overview and serving results">
+        <div>
+          <h2>One catalog, different readers</h2>
+          <p>Two readers can look at the same shelf and pick very different books. A recommender needs to understand each reader’s tastes, but how often does it need to read the same book description?</p>
+          <p>DuoLM reads it once. An encoder turns each description into a single vector that every reader can reuse. A second language model ranks the candidates using the reader’s history and feedback.</p>
+          <p>Try rating a few titles in the <a data-resource="demo" href="https://huggingface.co/spaces/hulehule/DuoLM-Books-Demo">books demo</a> or the <a data-resource="demo" href="https://huggingface.co/spaces/hulehule/DuoLM-Demo">video games demo</a>.</p>
+        </div>
+        <figure class="benchmark" aria-labelledby="benchmark-title">
+          <figcaption id="benchmark-title">Serving performance</figcaption>
+          <p class="setup">Amazon Books · 1 H100 (80 GB) · 100 candidates per request</p>
+          <div id="concurrency" hidden>
+            <span id="concurrency-label">Concurrent requests</span>
+            <div role="group" aria-labelledby="concurrency-label">
+              {% assign levels = "1,8,32,64" | split: "," %}
+              {% for level in levels %}
+                <button type="button" aria-pressed="{% if level == '64' %}true{% else %}false{% endif %}" data-level="{{ level }}">{{ level }}</button>
+              {% endfor %}
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="bars">
+              <p>DuoLM <strong id="duo-value">26,404</strong></p>
+              <div class="track"><span id="duo-bar" style="width:100%"></span></div>
+              <p>Full-text teacher on vLLM <strong id="teacher-value">439</strong></p>
+              <div class="track"><span id="teacher-bar" style="width:1.66%"></span></div>
+            </div>
+            <p class="units">Candidate scores per second</p>
+            <p class="comparison">With <span id="level">64 concurrent requests</span>, DuoLM delivers <strong id="ratio">60.1×</strong> the throughput of the teacher with automatic prefix caching.</p>
+          </div>
+        </figure>
+      </section>
+
+      <section class="duo-method" id="method">
+        <h2>From item descriptions to rankings</h2>
+        <p>We train the encoder and ranker together using observed choices and scores from a full-text teacher. At serving time, the ranker processes a user’s history once and shares that computation across all candidates in the request.</p>
+        <figure>
+          <a class="paper-figure" href="/figures/duolm-method.png" aria-label="Open the full DuoLM framework diagram">
+            <img src="/figures/duolm-method.png" width="1760" height="846" alt="DuoLM trains both models together, stores one vector per item offline, then scores candidates using a shared history prefix.">
+          </a>
+        </figure>
+        <p>For next-item prediction, DuoLM achieved an NDCG@10 of <strong>0.5586</strong> on Books and <strong>0.5298</strong> on Video Games. The full-text teacher scored 0.5440 and 0.5313, respectively.</p>
+        <p>Download the <a data-resource="model" href="https://huggingface.co/hulehule/DuoLM-Books">Books</a> or <a data-resource="model" href="https://huggingface.co/hulehule/DuoLM-Video-Games">Video Games</a> checkpoint, then follow the <a data-resource="docs" href="https://github.com/jiangLLM/DuoLM/blob/main/docs/checkpoints.md">inference guide</a> or the <a data-resource="docs" href="https://github.com/jiangLLM/DuoLM/blob/main/docs/serving.md">serving guide</a>.</p>
+      </section>
+      <section id="citation">
+        <div class="section-heading">
+          <h2>Citation</h2>
+          <button id="copy" type="button" hidden data-umami-event="citation_copy" data-umami-event-paper="DuoLM">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">{% raw %}@misc{duolm2026,
+  title = {{DuoLM}: Fast and Effective Personalized Recommendation with Language Models},
+  author = {Jiang Wu and Yutong Song and Hongbo Wang and Guanghe Cao and Jeff Lei Liang},
+  year = {2026},
+  eprint = {2610.24481},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.IR},
+  url = {https://arxiv.org/abs/2610.24481}
+}{% endraw %}</code></pre>
+      </section>
+    </main>
+    <footer class="site-footer"><span>© 2026 Jiang Wu</span><a href="/#publications">Recent publications</a></footer>
+  </div>
+</body>
+</html>
