@@ -1,0 +1,174 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffcf4">
+  <meta name="description" content="Jiang Wu’s research on personalized large language models, preference-guided decoding, personalized recommendation, and agent memory.">
+  <title>Jiang Wu — Research{% if site.writing_enabled %} &amp; Writing{% endif %}</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23263e8c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='29' fill='white'%3Ejw%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Sofia&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20261219c">
+  {% include analytics.html %}
+  {% if site.writing_enabled %}<link rel="alternate" type="application/atom+xml" title="Jiang Wu — Writing" href="/feed.xml">{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="site-name" href="/">Jiang Wu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        {% if site.writing_enabled %}<a href="/writing/">Writing</a>{% endif %}
+        <a href="/#publications">Research</a>
+        <a href="/#other-heading">Other</a>
+      </nav>
+    </header>
+<main id="main">
+      <section class="intro" id="about" aria-labelledby="name">
+        <figure class="portrait">
+          <img src="avatar.png" alt="Cartoon avatar of a smiling character in a white hood and black glasses" width="1254" height="1254">
+        </figure>
+        <div class="intro-copy">
+          <h1 id="name">Hi, I’m Jiang Wu</h1>
+          <div class="profile-links" aria-label="Profile links">
+            <a href="mailto:jiangwu1225@gmail.com">Email</a><span aria-hidden="true">/</span>
+            <a href="https://scholar.google.com/citations?user=lbVaup8AAAAJ&amp;hl=en">Google Scholar</a><span aria-hidden="true">/</span>
+            <a href="https://github.com/jiangLLM">GitHub</a>
+          </div>
+          <p class="bio">My research focuses on <strong>personalized large language models and agents</strong>. I’ve thought a lot about what really needs to be personalized, and I believe that understanding what users have in common is just as important as understanding how they differ. I’ve been working on LLM post-training, preference-guided decoding, and agent memory, with an emphasis on learning shared and individual preferences. I also study how this perspective can improve the efficiency of <a href="/DuoLM/" data-paper="DuoLM" data-resource="project">personalized recommendation</a> by enabling computation reuse across users. Lately, I’ve been exploring <strong>initialization and attention architectures</strong> for LLM pretraining. If you’d like to collaborate or help scale things up, feel free to <a href="mailto:jiangwu1225@gmail.com">reach out</a>!</p>
+          <p class="bio">I earned my bachelor’s degree from <a href="https://www.ntu.edu.sg/">Nanyang Technological University</a> in Singapore and then my M.S. from the <a href="https://www.cs.usc.edu/">University of Southern California</a> in 2020.</p>
+        </div>
+      </section>
+
+      {% if site.writing_enabled and site.posts.size > 0 %}
+      <section class="home-writing" id="writing" aria-labelledby="writing-heading">
+        <div class="section-heading">
+          <h2 id="writing-heading">Recent Writing</h2>
+          <a href="/writing/">All writing</a>
+        </div>
+        <ul class="recent-writing-list">
+          {% for post in site.posts limit:3 %}
+          <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            <a href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="publications" id="publications" aria-labelledby="publications-heading">
+        <div class="section-heading">
+          <h2 id="publications-heading">Recent Publications</h2>
+        </div>
+        <div class="paper-list">
+          <article class="paper" data-paper="Poisson Init" id="poisson-init">
+            <a class="paper-figure" href="/figures/poisson-init-windows.png" target="_blank" rel="noopener" aria-label="View full Poisson Init attention windows">
+              <img src="/figures/poisson-init-windows.png" alt="At initialization, Poisson attention heads range from a narrow window over recent tokens to a global view of the sequence." width="1006" height="718" loading="lazy" decoding="async">
+            </a>
+            <div class="paper-copy">
+              <h3><a href="https://arxiv.org/abs/2612.12933">Poisson-Kernel Attention Initialization for Sparse MoE Pretraining</a></h3>
+              <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Hongbo Wang, Guanghe Cao, Jeff Lei Liang</p>
+              <p class="paper-meta">
+                <strong class="venue">arXiv 2026</strong>
+                <a class="paper-link" href="https://arxiv.org/abs/2612.12933">[Paper]<span class="sr-only">: Poisson Init</span></a>
+                <a class="paper-link" data-resource="project" href="/Poisson-Init/">[Project]<span class="sr-only">: Poisson Init</span></a>
+                <a class="paper-link" data-resource="code" href="https://github.com/jiangLLM/Poisson-Init">[Code]<span class="sr-only">: Poisson Init</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper" data-paper="DuoLM" id="duolm">
+            <a class="paper-figure" href="/figures/duolm-method.png" target="_blank" rel="noopener" aria-label="View full DuoLM framework">
+              <img src="/figures/duolm-method.png" alt="DuoLM trains an item encoder and a personalized ranker together, then reuses item vectors and user history at serving time." width="1760" height="846" loading="lazy" decoding="async">
+            </a>
+            <div class="paper-copy">
+              <h3><a href="https://arxiv.org/abs/2610.24481">DuoLM: Fast and Effective Personalized Recommendation with Language Models</a></h3>
+              <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Hongbo Wang, Guanghe Cao, Jeff Lei Liang</p>
+              <p class="paper-meta">
+                <strong class="venue">arXiv 2026</strong>
+                <a class="paper-link" href="https://arxiv.org/abs/2610.24481">[Paper]<span class="sr-only">: DuoLM</span></a>
+                <a class="paper-link" data-resource="project" href="/DuoLM/">[Project]<span class="sr-only">: DuoLM</span></a>
+                <a class="paper-link" data-resource="code" href="https://github.com/jiangLLM/DuoLM">[Code]<span class="sr-only">: DuoLM</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper" data-paper="PsPLUG">
+            <a class="paper-figure" href="figures/psplug-method.png" target="_blank" rel="noopener" aria-label="View full PsPLUG method figure">
+              <img src="figures/psplug-method.png" alt="PsPLUG injects a controllable user-specific prefix into a frozen language model." width="1882" height="910" loading="lazy" decoding="async">
+            </a>
+            <div class="paper-copy">
+              <h3><a href="https://aclanthology.org/2026.emnlp-main.43/">Do Implicit Personalization and Explicit Styles Conflict? PsPLUG: A Lightweight Plug-in for Balancing Personalization and Style in Customized LLMs</a></h3>
+              <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Shaofan Yuan, Chengze Shen, Jian Wang, Yu Wang, Nikil Dutt, Amir M. Rahmani</p>
+              <p class="paper-meta">
+                <span class="venue-label"><strong class="venue">EMNLP 2026</strong><span class="presentation-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>Oral</span></span>
+                <a class="paper-link" href="https://aclanthology.org/2026.emnlp-main.43/">[Paper]<span class="sr-only">: PsPLUG</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper" data-paper="CARD">
+            <a class="paper-figure" href="figures/card-method.png" target="_blank" rel="noopener" aria-label="View full CARD method figure">
+              <img src="figures/card-method.png" alt="CARD combines user clustering, group adaptation, preference learning, and personalized decoding." width="1387" height="504" loading="lazy" decoding="async">
+            </a>
+            <div class="paper-copy">
+              <h3><a href="https://aclanthology.org/2026.findings-emnlp.44/">CARD: Cluster-level Adaptation with Reward-guided Decoding for Personalized Text Generation</a></h3>
+              <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Weijia Zhang, Chengze Shen, Shaofan Yuan, Weitao Lu, Jian Wang, Yu Wang, Nikil Dutt, Amir M. Rahmani</p>
+              <p class="paper-meta"><strong class="venue">EMNLP 2026</strong><a class="paper-link" href="https://aclanthology.org/2026.findings-emnlp.44/">[Paper]<span class="sr-only">: CARD</span></a></p>
+            </div>
+          </article>
+
+          <article class="paper" data-paper="DemMA">
+            <a class="paper-figure" href="figures/demma-method.png" target="_blank" rel="noopener" aria-label="View full DemMA method figure">
+              <img src="figures/demma-method.png" alt="DemMA forms patient personas, generates dialogues, and distills reasoning and actions into one model." width="1874" height="1132" loading="lazy" decoding="async">
+            </a>
+            <div class="paper-copy">
+              <h3><a href="https://aclanthology.org/2026.findings-acl.605/">DemMA: Dementia Multi-Turn Dialogue Agent with Expert-Guided Reasoning and Action Simulation</a></h3>
+              <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Kazi Shaharair Sharif, Pengfei Zhang, Wenjun Huang, Honghui Xu, Nikil Dutt, Amir M. Rahmani</p>
+              <p class="paper-meta"><strong class="venue">ACL 2026</strong><a class="paper-link" href="https://aclanthology.org/2026.findings-acl.605/">[Paper]<span class="sr-only">: DemMA</span></a></p>
+            </div>
+          </article>
+
+          <article class="paper" data-paper="AP-GRPO">
+            <a class="paper-figure" href="figures/ap-grpo-method.png" target="_blank" rel="noopener" aria-label="View full AP-GRPO method figure">
+              <img src="figures/ap-grpo-method.png" alt="AP-GRPO aligns reconstructed speech with audible anchors and inter-anchor phonetic evidence." width="1600" height="900" loading="lazy" decoding="async">
+            </a>
+            <div class="paper-copy">
+              <h3><a href="https://aclanthology.org/2026.emnlp-main.1287/">AP-GRPO: Anchor-Gated Phonetic Alignment with Policy Optimization for Pathological Speech Reconstruction</a></h3>
+              <p class="authors">Pengfei Zhang, Hoang H Nguyen, Yutong Song, Wenjun Huang, Tahmid Imtiaz Imu, Henry Peng Zou, <strong>Jiang Wu</strong>, Honghui Xu, Amir M. Rahmani</p>
+              <p class="paper-meta">
+                <span class="venue-label"><strong class="venue">EMNLP 2026</strong><span class="presentation-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>Oral</span></span>
+                <a class="paper-link" href="https://aclanthology.org/2026.emnlp-main.1287/">[Paper]<span class="sr-only">: AP-GRPO</span></a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="other" aria-labelledby="other-heading">
+        <h2 id="other-heading">Other</h2>
+        <ul class="other-interests">
+          <li>I’m currently reading <a href="https://www.penguinrandomhouse.com/books/109395/the-razors-edge-by-w-somerset-maugham/"><em>The Razor's Edge</em></a> by W. Somerset Maugham.</li>
+          <li>I’m also reading <a href="https://www.anthonyhorowitz.com/books/title/magpie-murders"><em>Magpie Murders</em></a> by Anthony Horowitz.</li>
+          <li>One of my favorite poems is Xin Qiji’s <a href="https://zh.wikisource.org/zh-hant/%E9%9D%92%E7%8E%89%E6%A1%88%C2%B7%E5%85%83%E5%A4%95" lang="zh-Hant">青玉案·元夕（東風夜放花千樹）</a>.</li>
+          <li>I enjoy swimming and playing tennis in different places around the world.
+            <ul class="unlocked-regions">
+              <li>Places unlocked: Singapore, LA, Bay Area, Irvine, Honolulu, Seattle, NYC, Chengdu.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© 2026 Jiang Wu</span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="writing-article">
+  <header class="article-header">
+    <a class="article-back" href="{{ '/writing/' | relative_url }}">All writing</a>
+    {% if page.published == false %}<p class="draft-label">Draft preview · unpublished</p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="article-deck">{{ page.description | escape }}</p>{% endif %}
+    <div class="article-meta">
+      <span>{{ page.author | default: site.author.name | escape }}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      {% if page.last_modified_at %}
+      <span class="article-updated">Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%B %-d, %Y' }}</time></span>
+      {% endif %}
+    </div>
+    {% if page.tags.size > 0 %}
+    <ul class="writing-tags" aria-label="Topics">
+      {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+  <div class="article-body">
+    {{ content }}
+  </div>
+  <footer class="article-footer">
+    <a href="{{ '/writing/' | relative_url }}">Back to writing</a>
+    <a href="{{ '/feed.xml' | relative_url }}">Follow via RSS</a>
+  </footer>
+</article>
