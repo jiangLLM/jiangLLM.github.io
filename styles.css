@@ -15,7 +15,6 @@ a:focus-visible{outline:2px solid var(--link);outline-offset:5px;border-radius:3
 .home-blog{margin-top:40px}
 .home-blog h2 a{color:inherit}
 .home-blog h2 a:hover{color:var(--link)}
-.home-blog h2 a::after{content:"";display:inline-block;width:.3em;height:.3em;border:solid var(--link);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 0 .15em .32em}
 .latest-posts{list-style:none;margin:13px 0 0;padding:0}
 .latest-posts li{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:23px}
 .latest-posts li+li{margin-top:9px}
