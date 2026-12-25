@@ -1,0 +1,10 @@
+- name: Poisson Init
+  title: "Poisson Init: When MoE Experts Get Tokens but Stop Learning"
+  date: "2026-12-10"
+  url: /Poisson-Init/
+  zh: /Poisson-Init/zh.html
+  summary: >-
+    In our first MoE layer, 511 of 512 experts kept receiving tokens.
+    Why, then, did their gradients fade so early in training?
+    We found a clue in the attention patterns before the very first update.
+  topics: [pretraining, MoE, attention]

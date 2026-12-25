@@ -5,14 +5,14 @@
 </head>
 <body class="writing-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="site-shell writing-shell">
+  <div class="site-shell{% unless page.url == '/blog/' %} writing-shell{% endunless %}">
     {% include navigation.html %}
     <main id="main" class="writing-main">
       {{ content }}
     </main>
     <footer class="site-footer writing-footer">
       <span>© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</span>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+      {% if site.writing_enabled %}<a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>{% endif %}
     </footer>
   </div>
 </body>

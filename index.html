@@ -14,23 +14,15 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Sofia&amp;display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261219c">
+  <link rel="stylesheet" href="/styles.css?v=20261224">
   {% include analytics.html %}
   {% if site.writing_enabled %}<link rel="alternate" type="application/atom+xml" title="Jiang Wu — Writing" href="/feed.xml">{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
-    <header class="site-header">
-      <a class="site-name" href="/">Jiang Wu</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" aria-current="page">Home</a>
-        {% if site.writing_enabled %}<a href="/writing/">Writing</a>{% endif %}
-        <a href="/#publications">Research</a>
-        <a href="/#other-heading">Other</a>
-      </nav>
-    </header>
-<main id="main">
+    {% include navigation.html %}
+    <main id="main">
       <section class="intro" id="about" aria-labelledby="name">
         <figure class="portrait">
           <img src="avatar.png" alt="Cartoon avatar of a smiling character in a white hood and black glasses" width="1254" height="1254">
@@ -152,6 +144,24 @@ layout: null
           </article>
         </div>
       </section>
+
+      {% assign blog_posts = site.data.blog | sort: 'date' | reverse %}
+      {% if blog_posts.size > 0 %}
+      <section class="home-blog" id="latest-posts" aria-labelledby="latest-posts-heading">
+        <h2 id="latest-posts-heading"><a href="/blog/">Latest Posts</a></h2>
+        <ul class="latest-posts">
+          {% for post in blog_posts limit:3 %}
+          <li data-paper="{{ post.name | escape }}">
+            <time datetime="{{ post.date }}">{{ post.date }}</time>
+            <span>
+              <a href="{{ post.url | relative_url }}" data-resource="blog">{{ post.title | escape }}</a>
+              {% include post-language.html %}
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
 
       <section class="other" aria-labelledby="other-heading">
         <h2 id="other-heading">Other</h2>

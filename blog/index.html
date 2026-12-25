@@ -1,0 +1,31 @@
+---
+layout: default
+title: Blog
+description: Jiang Wu’s notes on language model research and pretraining.
+permalink: /blog/
+---
+<section id="blog" aria-labelledby="blog-heading">
+  <header class="writing-heading">
+    <h1 id="blog-heading">Blog</h1>
+  </header>
+  {% assign blog_posts = site.data.blog | sort: 'date' | reverse %}
+  <ol class="writing-list">
+    {% for post in blog_posts %}
+    <li class="writing-entry" data-paper="{{ post.name | escape }}">
+      <time datetime="{{ post.date }}">{{ post.date }}</time>
+      <div class="writing-entry-copy">
+        <h2><a href="{{ post.url | relative_url }}" data-resource="blog">{{ post.title | escape }}</a></h2>
+        <p>{{ post.summary | escape }}</p>
+        <div class="post-details">
+          {% include post-language.html %}
+          {% if post.topics %}
+          <ul class="writing-tags" aria-label="Topics">
+            {% for topic in post.topics %}<li>{{ topic | escape }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

@@ -4,6 +4,10 @@ Personal research homepage, published with GitHub Pages.
 
 The site is served from the root of the `main` branch using GitHub Pages' native Jekyll build. Edit `index.html` for homepage content and `styles.css` for shared presentation. Publication thumbnails link to the full-size images in `figures/`. Project pages can use the same files.
 
+## Blog
+
+Add an entry to `_data/blog.yml` with a quoted ISO date and a link to the published article. The optional `zh` field links to its Chinese version. The homepage lists the three newest entries, and `/blog/` lists all entries. Both use the same data and keep the original article URLs.
+
 ## Publish writing from GitHub
 
 Writing is temporarily hidden: `_config.yml` sets `writing_enabled: false`, and `writing/index.html` sets `published: false`. This removes the navigation and homepage writing sections and excludes `/writing/` from the public build. To restore it, set both values to `true` and publish. The source and draft template are retained.
