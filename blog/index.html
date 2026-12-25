@@ -12,7 +12,10 @@ permalink: /blog/
   <ol class="writing-list">
     {% for post in blog_posts %}
     <li class="writing-entry" data-paper="{{ post.name | escape }}">
-      <time datetime="{{ post.date }}">{{ post.date }}</time>
+      <div class="post-meta">
+        <time datetime="{{ post.date }}">{{ post.date }}</time>
+        {% include post-views.html %}
+      </div>
       <div class="writing-entry-copy">
         <h2><a href="{{ post.url | relative_url }}" data-resource="blog">{{ post.title | escape }}</a></h2>
         <p>{{ post.summary | escape }}</p>
