@@ -1,10 +1,11 @@
 - name: Poisson Init
-  title: "Poisson Init: When MoE Experts Get Tokens but Stop Learning"
+  title: "Poisson Init: Why Shallow MoE Experts Stop Learning"
   date: "2026-12-10"
   url: /Poisson-Init/
   zh: /Poisson-Init/zh.html
   summary: >-
-    In our first MoE layer, 511 of 512 experts kept receiving tokens.
-    Why, then, did their gradients fade so early in training?
-    We found a clue in the attention patterns before the very first update.
+    Even under balanced routing, shallow experts in fine-grained sparse MoEs
+    keep receiving tokens yet stop updating early in pretraining. We trace
+    this starvation upstream to uniform step-zero RoPE attention and fix it
+    with closed-form multi-scale Poisson lookback windows.
   topics: [pretraining, MoE, attention]
