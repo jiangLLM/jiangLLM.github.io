@@ -2,7 +2,7 @@
 
 Personal research homepage, published with GitHub Pages.
 
-The site is served from the root of the `main` branch using GitHub Pages' native Jekyll build. Edit `index.html` for homepage content and `styles.css` for shared presentation. Publication thumbnails link to the full-size images in `figures/`. Project pages can use the same files.
+The site is served from the root of the `main` branch using GitHub Pages' native Jekyll build. Edit `index.html` for homepage content and `styles.css` for shared presentation. The homepage uses a text-only publication list. Project pages can still use the images in `figures/`.
 
 ## Blog
 

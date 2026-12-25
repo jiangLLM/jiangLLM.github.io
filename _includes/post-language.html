@@ -1,3 +1,6 @@
 {%- if post.zh -%}
-<a class="post-language" href="{{ post.zh | relative_url }}" data-resource="blog" lang="zh-Hans" hreflang="zh-Hans" aria-label="中文阅读《{{ post.name | escape }}》">中文</a>
+<span class="post-languages">
+  <a class="post-language" href="{{ post.url | relative_url }}" data-resource="blog" lang="en" hreflang="en" data-umami-event-language="en" aria-label="Read {{ post.name | escape }} in English">English</a>
+  <a class="post-language" href="{{ post.zh | relative_url }}" data-resource="blog" lang="zh-Hans" hreflang="zh-Hans" data-umami-event-language="zh" aria-label="用中文阅读 {{ post.name | escape }}">中文</a>
+</span>
 {%- endif -%}

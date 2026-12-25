@@ -14,7 +14,7 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Sofia&amp;display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261224">
+  <link rel="stylesheet" href="/styles.css?v=20261224b">
   {% include analytics.html %}
   {% if site.writing_enabled %}<link rel="alternate" type="application/atom+xml" title="Jiang Wu — Writing" href="/feed.xml">{% endif %}
 </head>
@@ -62,9 +62,6 @@ layout: null
         </div>
         <div class="paper-list">
           <article class="paper" data-paper="Poisson Init" id="poisson-init">
-            <a class="paper-figure" href="/figures/poisson-init-windows.png" target="_blank" rel="noopener" aria-label="View full Poisson Init attention windows">
-              <img src="/figures/poisson-init-windows.png" alt="At initialization, Poisson attention heads range from a narrow window over recent tokens to a global view of the sequence." width="1006" height="718" loading="lazy" decoding="async">
-            </a>
             <div class="paper-copy">
               <h3><a href="https://arxiv.org/abs/2612.12933">Poisson-Kernel Attention Initialization for Sparse MoE Pretraining</a></h3>
               <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Hongbo Wang, Guanghe Cao, Jeff Lei Liang</p>
@@ -78,9 +75,6 @@ layout: null
           </article>
 
           <article class="paper" data-paper="DuoLM" id="duolm">
-            <a class="paper-figure" href="/figures/duolm-method.png" target="_blank" rel="noopener" aria-label="View full DuoLM framework">
-              <img src="/figures/duolm-method.png" alt="DuoLM trains an item encoder and a personalized ranker together, then reuses item vectors and user history at serving time." width="1760" height="846" loading="lazy" decoding="async">
-            </a>
             <div class="paper-copy">
               <h3><a href="https://arxiv.org/abs/2610.24481">DuoLM: Fast and Effective Personalized Recommendation with Language Models</a></h3>
               <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Hongbo Wang, Guanghe Cao, Jeff Lei Liang</p>
@@ -94,23 +88,17 @@ layout: null
           </article>
 
           <article class="paper" data-paper="PsPLUG">
-            <a class="paper-figure" href="figures/psplug-method.png" target="_blank" rel="noopener" aria-label="View full PsPLUG method figure">
-              <img src="figures/psplug-method.png" alt="PsPLUG injects a controllable user-specific prefix into a frozen language model." width="1882" height="910" loading="lazy" decoding="async">
-            </a>
             <div class="paper-copy">
               <h3><a href="https://aclanthology.org/2026.emnlp-main.43/">Do Implicit Personalization and Explicit Styles Conflict? PsPLUG: A Lightweight Plug-in for Balancing Personalization and Style in Customized LLMs</a></h3>
               <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Shaofan Yuan, Chengze Shen, Jian Wang, Yu Wang, Nikil Dutt, Amir M. Rahmani</p>
               <p class="paper-meta">
-                <span class="venue-label"><strong class="venue">EMNLP 2026</strong><span class="presentation-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>Oral</span></span>
+                <span class="venue-label"><strong class="venue">EMNLP 2026</strong> <span class="presentation-badge">Oral</span></span>
                 <a class="paper-link" href="https://aclanthology.org/2026.emnlp-main.43/">[Paper]<span class="sr-only">: PsPLUG</span></a>
               </p>
             </div>
           </article>
 
           <article class="paper" data-paper="CARD">
-            <a class="paper-figure" href="figures/card-method.png" target="_blank" rel="noopener" aria-label="View full CARD method figure">
-              <img src="figures/card-method.png" alt="CARD combines user clustering, group adaptation, preference learning, and personalized decoding." width="1387" height="504" loading="lazy" decoding="async">
-            </a>
             <div class="paper-copy">
               <h3><a href="https://aclanthology.org/2026.findings-emnlp.44/">CARD: Cluster-level Adaptation with Reward-guided Decoding for Personalized Text Generation</a></h3>
               <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Weijia Zhang, Chengze Shen, Shaofan Yuan, Weitao Lu, Jian Wang, Yu Wang, Nikil Dutt, Amir M. Rahmani</p>
@@ -119,9 +107,6 @@ layout: null
           </article>
 
           <article class="paper" data-paper="DemMA">
-            <a class="paper-figure" href="figures/demma-method.png" target="_blank" rel="noopener" aria-label="View full DemMA method figure">
-              <img src="figures/demma-method.png" alt="DemMA forms patient personas, generates dialogues, and distills reasoning and actions into one model." width="1874" height="1132" loading="lazy" decoding="async">
-            </a>
             <div class="paper-copy">
               <h3><a href="https://aclanthology.org/2026.findings-acl.605/">DemMA: Dementia Multi-Turn Dialogue Agent with Expert-Guided Reasoning and Action Simulation</a></h3>
               <p class="authors"><strong>Jiang Wu</strong>, Yutong Song, Kazi Shaharair Sharif, Pengfei Zhang, Wenjun Huang, Honghui Xu, Nikil Dutt, Amir M. Rahmani</p>
@@ -130,14 +115,11 @@ layout: null
           </article>
 
           <article class="paper" data-paper="AP-GRPO">
-            <a class="paper-figure" href="figures/ap-grpo-method.png" target="_blank" rel="noopener" aria-label="View full AP-GRPO method figure">
-              <img src="figures/ap-grpo-method.png" alt="AP-GRPO aligns reconstructed speech with audible anchors and inter-anchor phonetic evidence." width="1600" height="900" loading="lazy" decoding="async">
-            </a>
             <div class="paper-copy">
               <h3><a href="https://aclanthology.org/2026.emnlp-main.1287/">AP-GRPO: Anchor-Gated Phonetic Alignment with Policy Optimization for Pathological Speech Reconstruction</a></h3>
               <p class="authors">Pengfei Zhang, Hoang H Nguyen, Yutong Song, Wenjun Huang, Tahmid Imtiaz Imu, Henry Peng Zou, <strong>Jiang Wu</strong>, Honghui Xu, Amir M. Rahmani</p>
               <p class="paper-meta">
-                <span class="venue-label"><strong class="venue">EMNLP 2026</strong><span class="presentation-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>Oral</span></span>
+                <span class="venue-label"><strong class="venue">EMNLP 2026</strong> <span class="presentation-badge">Oral</span></span>
                 <a class="paper-link" href="https://aclanthology.org/2026.emnlp-main.1287/">[Paper]<span class="sr-only">: AP-GRPO</span></a>
               </p>
             </div>
